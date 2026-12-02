@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-inference-lab"
+version = "0.1.0"
+description = "Simulated robotic manipulation with interchangeable inference policies"
+requires-python = ">=3.11"
+dependencies = ["pybullet==3.2.7", "numpy>=2,<3", "pillow>=10,<13", "openai>=2,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+robot-lab = "robot_inference_lab.run:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
